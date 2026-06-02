@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>尊爵煙酒專賣店 | Premium Spirits & Cigar</title>
+    <style>
+        /* 全域重設與精緻字型設定 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cinzel', 'Times New Roman', Times, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+        }
+
+        body {
+            color: #dcd6cd;
+            line-height: 1.8;
+            background-color: #0b0d10; /* 深邃奢華黑 */
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: all 0.3s ease;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* 頂級磨砂玻璃導覽列 */
+        header {
+            background-color: rgba(11, 13, 16, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(197, 168, 128, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            color: #c5a880; /* 奢華古銅金 */
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+        }
+
+        .nav-menu a {
+            font-size: 15px;
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 1px;
+            background-color: #c5a880;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-menu a:hover {
+            color: #c5a880;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        /* 劇院級主視覺橫幅 (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(11, 13, 16, 0.4), rgba(11, 13, 16, 0.95)), 
+                        url('https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?w=1600&q=80') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 52px;
+            margin-bottom: 25px;
+            letter-spacing: 6px;
+            color: #fff;
+            font-weight: 600;
+            text-shadow: 0 4px 15px rgba(0,0,0,0.6);
+        }
+
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 40px;
+            color: #c5a880;
+            letter-spacing: 3px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 40px;
+            background-color: #c5a880;
+            color: #0b0d10;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 3px;
+            border: 1px solid #c5a880;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(197, 168, 128, 0.2);
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: #c5a880;
+            box-shadow: 0 4px 20px rgba(197, 168, 128, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* 區塊共用間距 */
+        .section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            color: #fff;
+            margin-bottom: 60px;
+            letter-spacing: 4px;
+            font-weight: 500;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 1px;
+            background-color: #c5a880;
+            margin: 20px auto 0;
+        }
+
+        /* 精緻商品展示網格 */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 35px;
+        }
+
+        .product-card {
+            background-color: #12161a;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .product-image-wrapper {
+            overflow: hidden;
+            height: 340px;
+            position: relative;
+            background-color: #1a1f26;
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: brightness(0.85);
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), filter 0.6s;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.08);
+            filter: brightness(1.05);
+        }
+
+        .product-card:hover {
+            border-color: rgba(197, 168, 128, 0.5);
+            box-shadow: 0 15px 35px rgba(197, 168, 128, 0.1);
+        }
+
+        .product-info {
+            padding: 25px;
+            border-top: 1px solid rgba(255, 255, 255, 0.03);
+            text-align: center;
+        }
+
+        .product-tag {
+            font-size: 11px;
+            color: #c5a880;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .product-name {
+            font-size: 17px;
+            color: #fff;
+            margin-bottom: 12px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .product-price {
+            color: #a2aab3;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        /* 品牌故事區塊 */
+        .about {
+            background-color: #080a0c;
+            border-top: 1px solid rgba(255, 255, 255, 0.02);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+
+        .about-content {
+            max-width: 750px;
+            margin: 0 auto;
+            font-size: 16px;
+            color: #a2aab3;
+            line-height: 2.2;
+            text-align: center;
+        }
+
+        /* 進階質感頁尾 */
+        footer {
+            background-color: #040506;
+            color: #727d88;
+            padding: 80px 20px 180px 20px; /* 留出空間給底部固定法規警語 */
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-section h3 {
+            font-size: 16px;
+            color: #fff;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .footer-section p, .footer-section li {
+            font-size: 14px;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .footer-section li a:hover {
+            color: #c5a880;
+            padding-left: 5px;
+        }
+
+        /* 個人檔案精緻導覽按鈕 (GitHub Button) */
+        .github-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: #161b22;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 6px;
+            border: 1px solid #30363d;
+            font-size: 14px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+            margin-top: 10px;
+        }
+
+        .github-btn:hover {
+            background-color: #21262d;
+            border-color: #c5a880; 
+            color: #c5a880;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(197, 168, 128, 0.15);
+        }
+
+        .github-btn svg {
+            fill: currentColor;
+            width: 20px;
+            height: 20px;
+        }
+
+        .copyright-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .copyright {
+            font-size: 13px;
+            color: #525c66;
+        }
+
+        /* 法定警語固定欄 */
+        .warning-banner {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: #000;
+            color: #fff;
+            padding: 18px 10px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 24px;
+            letter-spacing: 5px;
+            z-index: 9999;
+            border-top: 3px solid #c5a880; 
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.8);
+        }
+
+        /* 響應式切換調整 */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .hero-content h1 {
+                font-size: 36px;
+            }
+            .copyright-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .warning-banner {
+                font-size: 15px;
+                flex-direction: column;
+                gap: 5px;
+                padding: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="logo">尊爵煙酒行</div>
+            <ul class="nav-menu">
+                <li><a href="#home">首頁</a></li>
+                <li><a href="#products">限量珍藏</a></li>
+                <li><a href="#about">品牌故事</a></li>
+                <li><a href="#contact">門市資訊</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>品味歲月，淬鍊經典</h1>
+            <p>嚴選全球頂級威士忌、古巴雪茄與名莊佳釀</p>
+            <a href="#products" class="btn">瀏覽私藏酒單</a>
+        </div>
+    </section>
+
+    <section id="products" class="section">
+        <h2 class="section-title">首席推薦</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1527281400683-1aae777175f8?w=500&q=80" alt="蘇格蘭單一麥芽威士忌" class="product-image">
+                </div>
+                <div class="product-info">
+                    <div class="product-tag">Whisky</div>
+                    <div class="product-name">斯貝賽 18年 單一麥芽威士忌</div>
+                    <div class="product-price">建議售價請洽門市</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=500&q=80" alt="法國波爾多紅酒" class="product-image">
+                </div>
+                <div class="product-info">
+                    <div class="product-tag">Wine</div>
+                    <div class="product-name">法國波爾多特級酒莊 珍藏紅葡萄酒</div>
+                    <div class="product-price">建議售價請洽門市</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1541614101331-1a5a3a194e92?w=500&q=80" alt="精選頂級雪茄" class="product-image">
+                </div>
+                <div class="product-info">
+                    <div class="product-tag">Cigar</div>
+                    <div class="product-name">古巴頂級手工大號雪茄 (五支裝)</div>
+                    <div class="product-price">建議售價請洽門市</div>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="https://images.unsplash.com/photo-1560512823-829485b8bf24?w=500&q=80" alt="日本純米大吟釀" class="product-image">
+                </div>
+                <div class="product-info">
+                    <div class="product-tag">Sake</div>
+                    <div class="product-name">新瀉產 山田錦 純米大吟釀</div>
+                    <div class="product-price">建議售價請洽門市</div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="about" class="section about">
+        <h2 class="section-title">品牌故事</h2>
+        <div class="about-content">
+            <p>美酒不只是液體，而是時間沉澱的藝術；雪茄不只是煙霧，而是紳士靈魂的獨白。</p>
+            <p>「尊爵煙酒行」創立以來，始終秉持最嚴格的保存條件（恆溫、恆濕環境），從世界各地親自引進限量威士忌、老酒、名莊葡萄酒與頂級雪茄。我們不只販售商品，更致力於為熱愛品味的您，提供專屬的品饗交流空間。</p>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>尊爵煙酒專賣店</h3>
+                <p>專營各國名酒、老酒收購、頂級雪茄與煙具零售。</p>
+            </div>
+            <div class="footer-section">
+                <h3>門市資訊</h3>
+                <p>地址：台北市大安區品味路 88 號</p>
+                <p>營業時間：週一至週日 14:00 - 23:00</p>
+                <p>尊榮專線：02-8765-4321</p>
+            </div>
+            <div class="footer-section">
+                <h3>服務項目</h3>
+                <ul>
+                    <li><a href="#">企業大宗送禮規劃</a></li>
+                    <li><a href="#">品酒會包場合作</a></li>
+                    <li><a href="#">老酒免費鑑價</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="copyright-container">
+            <div class="copyright">
+                &copy; 2026 尊爵煙酒專賣店. All Rights Reserved.
+            </div>
+            <div>
+                <a href="http://a114070025-dot.github.io/" target="_blank" class="github-btn">
+                    <svg viewBox="0 0 16 16" version="1.1" aria-hidden="true">
+                        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                    個人檔案
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <div class="warning-banner">
+        <span>⛔ 禁止酒駕</span>
+        <span>未滿十八歲禁止飲酒</span>
+        <span>吸菸有害健康</span>
+    </div>
+
+</body>
+</html>
